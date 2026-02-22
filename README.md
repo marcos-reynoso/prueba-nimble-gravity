@@ -1,73 +1,89 @@
-# React + TypeScript + Vite
+# Nimble Gravity — Job Apply
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Challenge técnico para Nimble Gravity. App en React + TypeScript + Vite que consume la API de Nimble Gravity para listar posiciones abiertas y enviar una postulación.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 18
+- TypeScript
+- Vite
+- pnpm
 
-## React Compiler
+## Requisitos
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- Node.js >= 18
+- pnpm >= 9
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install -g pnpm
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 1. Clonar el repositorio
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/marcos-reynoso/prueba-nimble-gravity.git
+cd prueba-nimble-gravity
 ```
+
+## 2. Instalar dependencias
+
+```bash
+pnpm install
+```
+
+## 3. Configurar variables de entorno
+
+```bash
+cp .env.example .env
+```
+
+Editá el `.env`:
+
+```env
+VITE_API_BASE_URL=https://botfilter-h5ddh6dye8exb7ha.centralus-01.azurewebsites.net
+VITE_CANDIDATE_EMAIL=tu-email@ejemplo.com  # reemplazar con tu email
+```
+
+| Variable               | Descripción                                    |
+|------------------------|------------------------------------------------|
+| `VITE_API_BASE_URL`    | URL base de la API — no modificar              |
+| `VITE_CANDIDATE_EMAIL` | Tu email registrado en el proceso de selección |
+
+## 4. Levantar el proyecto
+
+```bash
+pnpm dev
+```
+
+## 5. Abrir en el navegador
+
+```
+http://localhost:5173
+```
+
+---
+
+## Estructura
+
+```
+src/
+├── api/
+│   ├── candidate.ts      # getCandidateByEmail, applyToJob
+│   ├── jobs.ts           # getJobList
+│   └── http.ts           # helper HTTP con manejo de errores
+├── components/
+│   ├── JobList.tsx
+│   ├── JobItem.tsx
+│   └── StatusMessage.tsx
+├── hooks/
+│   ├── useCandidate.ts
+│   └── useJobs.ts
+├── types/
+│   └── index.ts          # Candidate, Job, ApplyToJobBody, ApplyToJobResponse
+├── App.tsx
+├── App.css
+├── main.tsx
+└── index.css
+``
